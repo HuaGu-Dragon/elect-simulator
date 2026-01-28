@@ -4,13 +4,22 @@ import "./style.css";
 // import { setupCounter } from "./counter.ts";
 import * as elect_simulation from "../pkg";
 
-const testBtn = document.getElementById("test");
+const width = 400;
+const heigh = 400;
+const canvas = document.getElementById("canvas");
+if (canvas instanceof HTMLCanvasElement) {
+  canvas.width = width;
+  canvas.height = heigh;
 
-if (testBtn) {
-  testBtn.onclick = () => {
-    const hello = elect_simulation.hello();
-    alert(hello);
+  const ctx = canvas.getContext("2d");
+
+  const render = () => {
+    ctx?.clearRect(0, 0, width, heigh);
+
+    ctx?.fillText(elect_simulation.hello(), width / 2, heigh / 2);
   };
+
+  render();
 }
 
 // document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
