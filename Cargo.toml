@@ -1,0 +1,3 @@
+[workspace]
+members = ["elect_simulation_wasm"]
+resolver = "3"
