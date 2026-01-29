@@ -14,16 +14,18 @@ pub fn hello() -> String {
 pub struct Simulator {
     width: usize,
     height: usize,
+    radis: usize,
     list: Vec<Elect>,
 }
 
 #[wasm_bindgen]
 impl Simulator {
     #[wasm_bindgen(constructor)]
-    pub fn new(width: usize, height: usize) -> Self {
+    pub fn new(width: usize, height: usize, radis: usize) -> Self {
         Self {
             width,
             height,
+            radis,
             ..Default::default()
         }
     }
@@ -89,21 +91,22 @@ impl Simulator {
 impl Simulator {
     fn check_bound(&mut self) {
         self.list.iter_mut().for_each(|elect| {
-            if elect.x < 0. {
-                elect.x = 0.;
+            let radis = self.radis as f64;
+            if elect.x < radis {
+                elect.x = radis;
                 elect.velocity.x = -elect.velocity.x;
             }
-            if elect.x > self.width as f64 {
-                elect.x = self.width as f64;
+            if elect.x > self.width as f64 - radis {
+                elect.x = self.width as f64 - radis;
                 elect.velocity.x = -elect.velocity.x;
             }
 
-            if elect.y < 0. {
-                elect.y = 0.;
+            if elect.y < radis {
+                elect.y = radis;
                 elect.velocity.y = -elect.velocity.y;
             }
-            if elect.y > self.height as f64 {
-                elect.y = self.height as f64;
+            if elect.y > self.height as f64 - radis {
+                elect.y = self.height as f64 - radis;
                 elect.velocity.y = -elect.velocity.y;
             }
         });

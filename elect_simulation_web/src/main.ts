@@ -14,7 +14,7 @@ canvas.height = height;
 
 const ctx = canvas.getContext("2d")!;
 
-const simlator = new elect_simulation.Simulator(width, height);
+const simlator = new elect_simulation.Simulator(width, height, radis);
 
 canvas.addEventListener("contextmenu", (event) => {
   event.preventDefault();
