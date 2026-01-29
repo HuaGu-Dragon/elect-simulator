@@ -1,12 +1,14 @@
+use std::ops::{AddAssign, SubAssign};
+
 use wasm_bindgen::prelude::*;
 
 #[derive(Debug, Default, Clone, Copy)]
 #[wasm_bindgen]
 pub struct Elect {
-    pub x: usize,
-    pub y: usize,
-    acceleration: Vec2,
-    velocity: Vec2,
+    pub x: f64,
+    pub y: f64,
+    pub(crate) acceleration: Vec2,
+    pub(crate) velocity: Vec2,
     pub ty: Ty,
 }
 
@@ -25,8 +27,28 @@ pub struct Vec2 {
     y: f64,
 }
 
+impl Vec2 {
+    pub fn new(x: f64, y: f64) -> Self {
+        Self { x, y }
+    }
+}
+
+impl AddAssign for Vec2 {
+    fn add_assign(&mut self, rhs: Self) {
+        self.x += rhs.x;
+        self.y += rhs.y;
+    }
+}
+
+impl SubAssign for Vec2 {
+    fn sub_assign(&mut self, rhs: Self) {
+        self.x -= rhs.x;
+        self.y -= rhs.y;
+    }
+}
+
 impl Elect {
-    pub fn new(x: usize, y: usize, ty: Ty) -> Self {
+    pub fn new(x: f64, y: f64, ty: Ty) -> Self {
         Self {
             x,
             y,
@@ -36,13 +58,13 @@ impl Elect {
     }
 
     pub fn update(&mut self) {
-        self.x += self.velocity.x as usize;
-        self.y += self.velocity.y as usize;
-
         self.velocity.x += self.acceleration.x;
         self.velocity.y += self.acceleration.y;
 
-        self.acceleration.x *= 0.99;
-        self.acceleration.y *= 0.99;
+        self.velocity.x *= 0.98;
+        self.velocity.y *= 0.98;
+
+        self.x += self.velocity.x;
+        self.y += self.velocity.y;
     }
 }

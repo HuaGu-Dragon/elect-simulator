@@ -15,7 +15,13 @@ const ctx = canvas.getContext("2d")!;
 
 const simlator = new elect_simulation.Simulator();
 
+canvas.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+});
+
 canvas.addEventListener("mousedown", (event) => {
+  event.preventDefault();
+
   var x = event.clientX;
   var y = event.clientY;
   var rect = canvas.getBoundingClientRect();
@@ -40,6 +46,7 @@ const render = () => {
     ctx.fill();
   });
 
+  simlator.update();
   requestAnimationFrame(render);
 };
 
