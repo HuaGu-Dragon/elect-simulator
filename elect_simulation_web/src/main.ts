@@ -5,15 +5,16 @@ import "./style.css";
 import * as elect_simulation from "../pkg";
 
 const width = 800;
-const heigh = 800;
+const height = 800;
+const radis = 5;
 const canvas = document.getElementById("canvas")! as HTMLCanvasElement;
 
 canvas.width = width;
-canvas.height = heigh;
+canvas.height = height;
 
 const ctx = canvas.getContext("2d")!;
 
-const simlator = new elect_simulation.Simulator();
+const simlator = new elect_simulation.Simulator(width, height);
 
 canvas.addEventListener("contextmenu", (event) => {
   event.preventDefault();
@@ -37,11 +38,11 @@ canvas.addEventListener("mousedown", (event) => {
 });
 
 const render = () => {
-  ctx.clearRect(0, 0, width, heigh);
+  ctx.clearRect(0, 0, width, height);
 
   simlator.getList().forEach((elect) => {
     ctx.beginPath();
-    ctx.arc(elect.x, elect.y, 5, 0, Math.PI * 2);
+    ctx.arc(elect.x, elect.y, radis, 0, Math.PI * 2);
     ctx.fillStyle = elect.ty === elect_simulation.Ty.Negative ? "red" : "blue";
     ctx.fill();
   });

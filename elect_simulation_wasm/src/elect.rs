@@ -23,8 +23,8 @@ pub enum Ty {
 #[derive(Debug, Default, Clone, Copy)]
 #[wasm_bindgen]
 pub struct Vec2 {
-    x: f64,
-    y: f64,
+    pub(crate) x: f64,
+    pub(crate) y: f64,
 }
 
 impl Vec2 {
