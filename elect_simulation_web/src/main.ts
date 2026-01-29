@@ -4,23 +4,46 @@ import "./style.css";
 // import { setupCounter } from "./counter.ts";
 import * as elect_simulation from "../pkg";
 
-const width = 400;
-const heigh = 400;
-const canvas = document.getElementById("canvas");
-if (canvas instanceof HTMLCanvasElement) {
-  canvas.width = width;
-  canvas.height = heigh;
+const width = 800;
+const heigh = 800;
+const canvas = document.getElementById("canvas")! as HTMLCanvasElement;
 
-  const ctx = canvas.getContext("2d");
+canvas.width = width;
+canvas.height = heigh;
 
-  const render = () => {
-    ctx?.clearRect(0, 0, width, heigh);
+const ctx = canvas.getContext("2d")!;
 
-    ctx?.fillText(elect_simulation.hello(), width / 2, heigh / 2);
-  };
+const simlator = new elect_simulation.Simulator();
 
-  render();
-}
+canvas.addEventListener("mousedown", (event) => {
+  var x = event.clientX;
+  var y = event.clientY;
+  var rect = canvas.getBoundingClientRect();
+  x -= rect.left;
+  y -= rect.top;
+
+  const ty =
+    event.button === 0
+      ? elect_simulation.Ty.Negative
+      : elect_simulation.Ty.Positive;
+
+  simlator.addElect(x, y, ty);
+});
+
+const render = () => {
+  ctx.clearRect(0, 0, width, heigh);
+
+  simlator.getList().forEach((elect) => {
+    ctx.beginPath();
+    ctx.arc(elect.x, elect.y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = elect.ty === elect_simulation.Ty.Negative ? "red" : "blue";
+    ctx.fill();
+  });
+
+  requestAnimationFrame(render);
+};
+
+render();
 
 // document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 //   <div>
